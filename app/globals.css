@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .cyber-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 42, 133, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .glass-panel {
+    background: rgba(16, 13, 28, 0.72);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(244, 114, 182, 0.18);
+  }
+}
+
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-radar {
+  animation: radarSpin 22s linear infinite;
+}
+
+.animate-radar-reverse {
+  animation: radarSpin 30s linear infinite reverse;
+}
