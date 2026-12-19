@@ -17,10 +17,6 @@ const NAV_ITEMS = [
   { id: 'autopsy', label: 'Chat Autopsy', icon: MessageSquareCode },
   { id: 'delusion', label: 'Delusion Index', icon: BrainCircuit },
   { id: 'signals', label: 'Mixed Signals', icon: Flag },
-  { id: 'eyecontact', label: 'Eye Contact', icon: Eye },
-  { id: 'fbi', label: 'FBI Dossier', icon: ShieldAlert },
-  { id: 'wingman', label: 'AI Wingman', icon: Bot },
-  { id: 'damage', label: 'Damage Report', icon: FileWarning },
   { id: 'rejection', label: 'Rejection Sim', icon: Flame },
 ];
 

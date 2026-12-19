@@ -14,15 +14,14 @@ export function ChatAutopsyModule() {
     const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(chat);
 
     setResult({
-      dryness: hasDry ? '88% (Sahara Desert)' : '24% (Hydrated)',
-      friendzone: hasBro ? 'CRITICAL ("Bro" detected)' : 'Low',
-      subtext: hasDry
-        ? '"Dekhte hain" translates to a 91% chance of cancellation.'
-        : hasEmoji
-        ? 'Emoji usage indicates polite warmth—do not over-celebrate yet.'
-        : 'Short, mysterious, potentially typing from a moving metro.',
-    });
-  };
+  dryness: hasDry ? '94% (Drier than a 3-day-old samosa)' : '28% (Suspiciously hydrated)',
+  friendzone: hasBro ? 'FATAL ("Bro/Bhai" detected — pack it up)' : 'Low (for now)',
+  subtext: hasDry
+    ? '"Hmm / dekhte hain" is corporate-speak for "I would rather stare at a wall."'
+    : hasEmoji
+    ? 'That emoji is doing charity work to keep this chat alive.'
+    : 'Short, dry, and typed while they were definitely texting someone else.',
+});  };
 
   return (
     <div className="space-y-5">

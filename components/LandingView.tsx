@@ -1,179 +1,165 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  Crosshair, HeartPulse, MessageSquareCode, BrainCircuit, Flag, Flame,
-  ArrowLeft, AlertTriangle, Share2, X, Copy, Check
-} from 'lucide-react';
+import { Crosshair, ArrowRight } from 'lucide-react';
 import { useAgency } from '@/context/AgencyContext';
 
-import { ProbabilityModule } from './modules/ProbabilityModule';
-import { ChatAutopsyModule } from './modules/ChatAutopsyModule';
-import { DelusionModule } from './modules/DelusionModule';
-import { MixedSignalsModule } from './modules/MixedSignalsModule';
-import { RejectionSimModule } from './modules/RejectionSimModule';
-
-const NAV_ITEMS = [
-  { id: 'probability', label: 'Crush Probability', icon: HeartPulse },
-  { id: 'autopsy', label: 'Chat Autopsy', icon: MessageSquareCode },
-  { id: 'delusion', label: 'Delusion Index', icon: BrainCircuit },
-  { id: 'signals', label: 'Mixed Signals', icon: Flag },
-  { id: 'rejection', label: 'Rejection Sim', icon: Flame },
+const ROASTS = [
+  'Typing "random question" like you haven’t been rehearsing this in the shower since Tuesday.',
+  'Send it. Your dignity was already on life support anyway.',
+  'Bro, they take 9 business days to reply to "hi" and you want to ask this?',
+  'The maggi is doing 100% of the heavy lifting in this situationship.',
+  'Go ahead, hit send. The group chat needs fresh screenshots to laugh at.',
+  'This text screams "I am about to get hit with a thumbs-up reaction."',
+  'Delete it, drink water, and go finish your assignment. You are not the main character today.',
+  'Brave of you to assume they won’t just leave this on Seen and post a gym mirror selfie.',
 ];
 
-export function DashboardShell() {
-  const { activeTab, setActiveTab, targetName, setView, probability, delusionScore, signals } = useAgency();
-  const [showReport, setShowReport] = useState(false);
-  const [copied, setCopied] = useState(false);
+export function LandingView() {
+  const { targetName, setTargetName, setView } = useAgency();
+  const [draft, setDraft] = useState('');
+  const [trial, setTrial] = useState(null);
 
-  const heartbreakRisk = Math.round((delusionScore + (100 - probability)) / 2);
-  const verdict =
-    heartbreakRisk > 70
-      ? 'DEFCON 1: Abort mission & drink water'
-      : heartbreakRisk > 45
-      ? 'DEFCON 3: Proceed with heavy sarcasm'
-      : 'CLEAR SKIES: Ask them for chai already';
+  const handlePutOnTrial = () => {
+    const text = draft.trim() || 'hey, so random question... do you like me or is the maggi just good?';
+    const sendVotes = Math.floor(Math.random() * 45) + 25;
+    const roast = ROASTS[Math.floor(Math.random() * ROASTS.length)];
 
-  const copySummary = () => {
-    const text = `CRUSH ANALYTICS 2.0 // DOSSIER\nTarget: ${targetName || 'Unnamed'}\nCrush Probability: ${probability}%\nDelusion Index: ${delusionScore}%\nHeartbreak Risk: ${heartbreakRisk}%\nVerdict: ${verdict}`;
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const renderModule = () => {
-    switch (activeTab) {
-      case 'probability': return <ProbabilityModule />;
-      case 'autopsy': return <ChatAutopsyModule />;
-      case 'delusion': return <DelusionModule />;
-      case 'signals': return <MixedSignalsModule />;
-      case 'rejection': return <RejectionSimModule />;
-      default: return <ProbabilityModule />;
-    }
+    setTrial({
+      text,
+      sendVotes,
+      deleteVotes: 100 - sendVotes,
+      roast,
+    });
   };
 
   return (
-    <div className="min-h-screen bg-[#07060f] text-slate-100 cyber-grid flex flex-col md:flex-row">
-      {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-[#0b0916]/90 border-b md:border-b-0 md:border-r border-pink-500/20 p-4 flex flex-col gap-4 shrink-0">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 via-rose-500 to-amber-400 flex items-center justify-center">
-              <Crosshair className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-black text-sm tracking-wider bg-gradient-to-r from-pink-400 to-amber-300 bg-clip-text text-transparent">
-              CRUSH 2.0
-            </span>
-          </div>
-          <button
-            onClick={() => setView('landing')}
-            className="text-slate-400 hover:text-pink-300 p-1 cursor-pointer"
-            title="Back to Landing"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
+    <div className="min-h-screen bg-[#08060e] text-slate-100 cyber-grid flex flex-col">
+      {/* Top Status Strip */}
+      <div className="w-full border-b border-white/10 bg-[#0c0814]/90 px-4 py-2">
+        <div className="max-w-xl mx-auto flex items-center gap-2 font-mono text-[11px] text-[#ff3366] overflow-x-auto whitespace-nowrap">
+          <span className="w-2 h-2 rounded-full bg-[#ff3366] shrink-0" />
+          <span>OFFLINE MODE · tabs sync live · crowd is simulated · CRUSH ANALYTICS v2.0</span>
         </div>
-
-        <nav className="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
-          {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-            const active = activeTab === id;
-            return (
-              <button
-                key={id}
-                onClick={() => setActiveTab(id)}
-                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-mono whitespace-nowrap transition-all cursor-pointer ${
-                  active
-                    ? 'bg-gradient-to-r from-pink-500/25 to-amber-500/15 border border-pink-500/40 text-pink-200 shadow-lg shadow-pink-950/30'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border border-transparent'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${active ? 'text-amber-300' : 'text-slate-500'}`} />
-                {label}
-              </button>
-            );
-          })}
-        </nav>
-      </aside>
-
-      {/* Main Workspace */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="px-6 py-4 border-b border-pink-500/15 bg-[#0a0814]/80 backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300">
-              ACTIVE TARGET
-            </span>
-            <span className="font-bold text-slate-100">{targetName || 'Unnamed Subject'}</span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-xs font-mono text-rose-300">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-300" />
-              RISK: <span className="font-bold text-rose-400">{heartbreakRisk}%</span>
-            </div>
-            <button
-              onClick={() => setShowReport(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#ff2a85] to-amber-500 hover:from-pink-500 hover:to-amber-400 text-white font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-lg shadow-pink-500/20"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-              EXPORT DOSSIER
-            </button>
-          </div>
-        </header>
-
-        <main className="flex-1 p-6 max-w-5xl w-full mx-auto">
-          {renderModule()}
-        </main>
       </div>
 
-      {/* Shareable Dossier Modal */}
-      {showReport && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md glass-panel rounded-2xl p-6 border border-pink-500/40 shadow-2xl shadow-pink-950/50 space-y-5 relative">
+      {/* Agency Header Bar */}
+      <header className="w-full border-b border-white/10 px-4 py-3">
+        <div className="max-w-xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Crosshair className="w-4 h-4 text-[#25f487] shrink-0" />
+            <span className="font-mono text-xs font-bold tracking-wider text-white truncate">
+              CRUSH ANALYTICS 2.0
+            </span>
+            <span className="hidden sm:inline font-mono text-[10px] text-slate-400">
+              · ROMANTIC INTELLIGENCE AGENCY
+            </span>
+          </div>
+
+          <button
+            onClick={() => setView('dashboard')}
+            className="px-2.5 py-1 rounded-md bg-[#25f487]/10 border border-[#25f487]/40 hover:bg-[#25f487]/20 font-mono text-[10px] text-[#25f487] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            OPEN TERMINAL →
+          </button>
+        </div>
+      </header>
+
+      {/* Main Centered Column */}
+      <main className="flex-1 w-full max-w-xl mx-auto px-5 py-8 flex flex-col justify-center">
+        {/* Stacked Headline */}
+        <h1 className="font-black tracking-tight leading-[0.95] text-6xl sm:text-7xl select-none">
+          <span className="block text-[#25f487]">SEND</span>
+          <span className="block mt-1">
+            <span className="text-white">or </span>
+            <span className="relative inline-block text-[#ff2e6c]">
+              DELETE
+              <span className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[6px] sm:h-[8px] bg-[#ff2e6c]" />
+            </span>
+            <span className="text-white">?</span>
+          </span>
+        </h1>
+
+        <p className="mt-4 text-sm sm:text-base text-[#a59ec2] leading-relaxed">
+          Type the text you're scared to send your crush. The crowd votes live. An AI friend roasts you. You decide.
+        </p>
+
+        {/* Risky Text Input */}
+        <textarea
+          rows={3}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="“hey, so random question... do you like me or is the maggi just good?”"
+          className="mt-5 w-full bg-[#100c1a] border border-[#2d2542] focus:border-[#25f487] rounded-2xl p-4 text-sm sm:text-base text-slate-100 placeholder:text-slate-500 focus:outline-none resize-none transition-colors"
+        />
+
+        {/* Primary Neon Green CTA */}
+        <button
+          onClick={handlePutOnTrial}
+          className="mt-4 w-full py-3.5 rounded-xl bg-[#25f487] hover:bg-[#3bff99] text-[#051a0f] font-extrabold text-sm sm:text-base tracking-wide shadow-[0_0_25px_rgba(37,244,135,0.25)] transition-all cursor-pointer"
+        >
+          Put it on trial
+        </button>
+
+        {/* Trial Status / Result Card */}
+        <div className="mt-5 rounded-2xl bg-[#0e0b16] border border-[#28213b] p-5">
+          {!trial ? (
+            <>
+              <h2 className="text-base font-bold text-white">Nothing on trial yet.</h2>
+              <p className="mt-1.5 text-sm text-[#9c95b8] leading-relaxed">
+                Be the first to confess a text, or jump straight into the full analytics dashboard for{' '}
+                <span className="text-[#25f487] font-mono">{targetName || 'your crush'}</span>.
+              </p>
+            </>
+          ) : (
+            <div className="space-y-3">
+              <div className="text-xs font-mono text-[#ff3366]">LIVE CROWD VERDICT</div>
+              <p className="text-sm text-white italic">“{trial.text}”</p>
+
+              {/* Vote Bar */}
+              <div className="space-y-1.5">
+                <div className="flex justify-between font-mono text-xs font-bold">
+                  <span className="text-[#25f487]">SEND {trial.sendVotes}%</span>
+                  <span className="text-[#ff2e6c]">DELETE {trial.deleteVotes}%</span>
+                </div>
+                <div className="w-full h-2.5 rounded-full bg-[#ff2e6c] overflow-hidden">
+                  <div
+                    className="h-full bg-[#25f487] transition-all duration-500"
+                    style={{ width: `${trial.sendVotes}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-[#161124] border border-white/10 text-xs font-mono text-slate-300">
+                <span className="text-[#25f487]">AI ROAST:</span> {trial.roast}
+              </div>
+            </div>
+          )}
+
+          {/* Direct Bridge into Your 5-Module Dashboard */}
+          <div className="mt-4 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input
+              type="text"
+              value={targetName}
+              onChange={(e) => setTargetName(e.target.value)}
+              placeholder="Target Codename (e.g., Canteen Crush)"
+              className="flex-1 bg-[#08060e] border border-[#2d2542] rounded-lg px-3 py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-[#ff2e6c]"
+            />
             <button
-              onClick={() => setShowReport(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"
+              onClick={() => setView('dashboard')}
+              className="px-4 py-2 rounded-lg bg-[#ff2e6c] hover:bg-[#ff477e] text-white font-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
             >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div>
-              <div className="text-[10px] font-mono text-amber-300 tracking-widest">
-                TOP SECRET // DELULU REPORT CARD
-              </div>
-              <h3 className="text-2xl font-black mt-1 bg-gradient-to-r from-pink-400 to-amber-300 bg-clip-text text-transparent">
-                {targetName || 'Unnamed Subject'}
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="p-3 rounded-xl bg-[#07060f] border border-slate-800">
-                <div className="text-[10px] font-mono text-slate-400">CHANCES</div>
-                <div className="text-xl font-black font-mono text-pink-400 mt-1">{probability}%</div>
-              </div>
-              <div className="p-3 rounded-xl bg-[#07060f] border border-slate-800">
-                <div className="text-[10px] font-mono text-slate-400">DELULU</div>
-                <div className="text-xl font-black font-mono text-amber-300 mt-1">{delusionScore}%</div>
-              </div>
-              <div className="p-3 rounded-xl bg-[#07060f] border border-slate-800">
-                <div className="text-[10px] font-mono text-slate-400">SIGNALS</div>
-                <div className="text-xl font-black font-mono text-emerald-400 mt-1">{signals.length}</div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-mono text-rose-200">
-              <span className="text-amber-300">AGENCY VERDICT:</span> {verdict}
-            </div>
-
-            <button
-              onClick={copySummary}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#ff2a85] via-rose-500 to-amber-500 text-white font-mono text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
-            >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              {copied ? 'COPIED TO CLIPBOARD!' : 'COPY FOR WHATSAPP / GROUP CHAT'}
+              FULL ANALYTICS
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
-      )}
+
+        {/* Footer Disclaimer */}
+        <p className="mt-6 text-center font-mono text-[11px] text-slate-500 leading-relaxed">
+          Entertainment only. Posts stay local to your session. Don't paste real names or numbers.
+        </p>
+      </main>
     </div>
   );
 }
