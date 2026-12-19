@@ -5,14 +5,16 @@ import { Crosshair, ArrowRight } from 'lucide-react';
 import { useAgency } from '@/context/AgencyContext';
 
 const ROASTS = [
-  'Typing "random question" like you haven’t been rehearsing this in the shower since Tuesday.',
-  'Send it. Your dignity was already on life support anyway.',
-  'Bro, they take 9 business days to reply to "hi" and you want to ask this?',
-  'The maggi is doing 100% of the heavy lifting in this situationship.',
-  'Go ahead, hit send. The group chat needs fresh screenshots to laugh at.',
-  'This text screams "I am about to get hit with a thumbs-up reaction."',
-  'Delete it, drink water, and go finish your assignment. You are not the main character today.',
-  'Brave of you to assume they won’t just leave this on Seen and post a gym mirror selfie.',
+  'Bhai, "random question" likhne se koi nahi bachta. Unhe sab pata hai.',
+  'Bhej de. Waise bhi izzat toh kab ki ventilator pe hai.',
+  'Woh "hi" ka reply 4 din mein dete hain aur tu yeh bhejne chala hai? Himmat ki daad deni padegi.',
+  'Is poore situationship ka 90% bojh woh Maggi utha rahi hai.',
+  'Bhej de yaar, doston ke group chat mein naye screenshots ki bhari kami hai.',
+  'Yeh text cheekh-cheekh ke bol raha hai: "Please mujhe 👍 react kar do."',
+  'Delete kar, paani pee, aur padhai kar le. Aaj tera din nahi hai.',
+  'Bhej ke dekh—2 ghante baad "haha accha" aayega aur tera poora weekend barbaad.',
+  'Itna confidence agar semester exam mein hota toh aaj CGPA 9+ hoti.',
+  'Seen pe chhod ke gym mirror selfie daal denge, phir mat rona.',
 ];
 
 export function LandingView() {
@@ -131,7 +133,7 @@ export function LandingView() {
               </div>
 
               <div className="p-3 rounded-xl bg-[#161124] border border-white/10 text-xs font-mono text-slate-300">
-                <span className="text-[#25f487]">AI ROAST:</span> {trial.roast}
+                <span className="text-[#25f487]">ROAST:</span> {trial.roast}
               </div>
             </div>
           )}
