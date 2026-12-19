@@ -10,10 +10,6 @@ import { ProbabilityModule } from './modules/ProbabilityModule';
 import { ChatAutopsyModule } from './modules/ChatAutopsyModule';
 import { DelusionModule } from './modules/DelusionModule';
 import { MixedSignalsModule } from './modules/MixedSignalsModule';
-import { EyeContactModule } from './modules/EyeContactModule';
-import { FbiModeModule } from './modules/FbiModeModule';
-import { WingmanModule } from './modules/WingmanModule';
-import { DamageReportModule } from './modules/DamageReportModule';
 import { RejectionSimModule } from './modules/RejectionSimModule';
 
 const NAV_ITEMS = [
